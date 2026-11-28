@@ -13,7 +13,7 @@ This was built for an elderly relative who is not comfortable with computers. Th
 | --- | --- |
 | Raspberry Pi 3 Model B, 1 GB RAM | Main computer |
 | Raspberry Pi Camera Module 3 | Fixed, facing straight down |
-| Dell 2001fp monitor | 4:3, 1600x1200 native, landscape orientation. Powers the Pi via its built-in USB port. No separate Pi power supply used |
+| Dell 2001fp monitor | 4:3, 1600x1200 native, mounted rotated by 90° (portrait). The camera is mounted rotated the same way, so no rotation is needed in software. Powers the Pi via its built-in USB port. No separate Pi power supply used |
 | Micro-USB cable | Power: Dell 2001fp USB port to Pi micro-USB power input |
 | DVI-to-HDMI cable | Video: Pi HDMI output to Dell 2001fp DVI input |
 | 4x large metal push buttons | Zoom in, zoom out, brightness/contrast up, brightness/contrast down. Large buttons chosen for accessibility |
@@ -379,3 +379,8 @@ journalctl -u lesehilfe.service -f
 ```
 
 Re-enable the Overlay File System via raspi-config and reboot.
+
+
+## License
+
+[MIT License](LICENSE)
