@@ -1,4 +1,6 @@
-# Reading Aid (Lesehilfe) for the Visually Impaired
+# DIY Reading Aid for the Visually Impaired – Raspberry Pi Electronic Magnifier (Lesehilfe)
+
+**A do-it-yourself video magnifier (CCTV reading aid) for low vision, built from a Raspberry Pi 3B, a Camera Module 3, a monitor and four big buttons.** Open source, offline, with 3D-printable parts (STL and STEP), wiring diagram and a complete setup guide.
 
 This is a standalone electronic magnifier using a Raspberry Pi 3B and a Raspberry Pi Camera Module 3. It boots directly into a live, magnified camera feed on an external monitor. No login screen, desktop, keyboard, or mouse is required during normal operation. Four large metal buttons control the zoom and brightness/contrast. The reading material is moved by hand under the fixed, downward-facing camera.
 
@@ -25,7 +27,9 @@ No internet connection is used or required. The device is fully offline.
 
 ## 3D printed parts
 
-All enclosure and mount parts were designed with SE Student Edition for and printed on a Bambu Lab A1.
+All enclosure and mount parts were designed with SE Student Edition for and printed on a Bambu Lab A1. STL files are in `3D-Print-STL`, the full model as STEP in `3D-CAD.stp`.
+
+![Renderings of the 3D printed parts: camera mount, monitor mount, cover, camera guard, Raspberry Pi model and an alternative monitor mount](docs/3d-printed-parts.jpg)
 
 ## Wiring and GPIO pinout
 
@@ -62,6 +66,10 @@ Focus is fixed because the camera-to-paper distance never changes. Autofocus is 
 The four buttons are read via gpiozero. Holding a button down allows for repeated zoom or brightness steps instead of requiring many individual presses.
 
 The program runs as a systemd service and restarts itself automatically if it crashes.
+
+The picture below simulates what the zoom buttons do (a test page, not a camera photo): the program crops a smaller centred area of the sensor (`ZOOM_MIN = 0.15` up to `1.0` in steps of `0.05`) and shows it full screen. The last frame also raises the contrast.
+
+![Simulation of the digital zoom steps of the reading aid on a test page](docs/digital-zoom-simulation.jpg)
 
 All 3d Print files are available, additionally there was a aluminum 25x25mm square pipe used.
 
@@ -381,6 +389,25 @@ journalctl -u lesehilfe.service -f
 Re-enable the Overlay File System via raspi-config and reboot.
 
 
+## Frequently asked questions
+
+**How do I build a cheap electronic reading aid for low vision?**
+Follow this guide: a Raspberry Pi 3B, a Camera Module 3 pointing down at the paper, a monitor and four buttons. It works like a TV: plug in, and the magnified image appears.
+
+**Does it need internet, a keyboard or a mouse?**
+No. It is fully offline and the four buttons (zoom in/out, brightness and contrast up/down) are the only controls.
+
+**Which Raspberry Pi and camera do I need?**
+A Raspberry Pi 3 Model B and a Raspberry Pi Camera Module 3 (autofocus is switched off, the focus is fixed). Other Pi models should work with the same software, but are untested.
+
+**Can I print the parts myself?**
+Yes. All STL files are in the repository; they were printed on a Bambu Lab A1.
+
+**How is the SD card protected from sudden power loss?**
+See *Protect the SD card* below. The Pi is powered by the monitor's USB port, so it loses power whenever the monitor is switched off.
+
 ## License
 
 [MIT License](LICENSE)
+
+<sub>Keywords: DIY reading aid, electronic magnifier, video magnifier, CCTV magnifier, low vision aid, visually impaired, Raspberry Pi 3B, Raspberry Pi Camera Module 3, picamera2, gpiozero, 3D printable, STL, accessibility, assistive technology, open source.</sub>
