@@ -1,8 +1,8 @@
-# DIY Reading Aid for the Visually Impaired – Raspberry Pi Electronic Magnifier (Lesehilfe)
+# DIY Reading Aid for the Visually Impaired: a Raspberry Pi Electronic Magnifier (Lesehilfe)
 
-**A do-it-yourself video magnifier (CCTV reading aid) for low vision, built from a Raspberry Pi 3B, a Camera Module 3, a monitor and four big buttons.** Open source, offline, with 3D-printable parts (STL and STEP), wiring diagram and a complete setup guide.
+This is a do-it-yourself video magnifier for low vision. A Raspberry Pi 3B and a Raspberry Pi Camera Module 3 show the page under the camera, enlarged, on an external monitor. The device boots straight into the live image. It needs no login, no desktop, no keyboard and no mouse. Four large metal buttons control zoom, brightness and contrast. You move the reading material by hand under the fixed camera that looks down.
 
-This is a standalone electronic magnifier using a Raspberry Pi 3B and a Raspberry Pi Camera Module 3. It boots directly into a live, magnified camera feed on an external monitor. No login screen, desktop, keyboard, or mouse is required during normal operation. Four large metal buttons control the zoom and brightness/contrast. The reading material is moved by hand under the fixed, downward-facing camera.
+The repository holds the Python program, the 3D-printable parts (STL and STEP), the wiring plan and a step-by-step setup guide. The device works offline.
 
 <img width="1496" height="1297" alt="grafik" src="https://github.com/user-attachments/assets/6c405f7f-f8f1-4bee-a77c-d2cbb8600393" />
 
@@ -33,7 +33,7 @@ All enclosure and mount parts were designed with SE Student Edition for and prin
 
 ## Wiring and GPIO pinout
 
-All four buttons are wired as simple momentary switches between a GPIO pin and Ground (GND), using the internal pull-up resistors of the Pi handled automatically by gpiozero.Button. No external resistors are needed.
+Each button is a simple momentary switch between a GPIO pin and Ground (GND). The Pi uses its internal pull-up resistors, and gpiozero.Button handles them. You need no external resistors.
 
 | Function | GPIO (BCM) | Physical pin |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ The display powers the pi directly, so all can be turned on by the push of the m
 
 The camera feed is rendered directly to the screen via the DRM/KMS subsystem of the Linux kernel. No desktop environment or window manager is involved.
 
-The camera reads out its full sensor resolution internally so that the digital zoom keeps as much detail as possible, while the main output stream is scaled down to the native resolution of the display to keep power draw manageable.
+The camera reads the full sensor resolution, so the digital zoom keeps as much detail as possible. The main output stream is scaled down to the native resolution of the display. This keeps the power draw low.
 
 Focus is fixed because the camera-to-paper distance never changes. Autofocus is not used because it tends to hunt or lock onto the wrong distance at close range.
 
@@ -346,7 +346,7 @@ sudo raspi-config
 
 ```
 
-Navigate to Performance Options or Advanced Options, then Overlay File System, enable it, and confirm the reboot.
+Open Performance Options or Advanced Options, then Overlay File System. Enable it and confirm the reboot.
 
 While the overlay is active, file changes do not persist. To make changes: disable the overlay, edit, test, and re-enable the overlay.
 
@@ -391,20 +391,25 @@ Re-enable the Overlay File System via raspi-config and reboot.
 
 ## Frequently asked questions
 
-**How do I build a cheap electronic reading aid for low vision?**
-Follow this guide: a Raspberry Pi 3B, a Camera Module 3 pointing down at the paper, a monitor and four buttons. It works like a TV: plug in, and the magnified image appears.
+### How do I build a cheap electronic reading aid for low vision?
 
-**Does it need internet, a keyboard or a mouse?**
-No. It is fully offline and the four buttons (zoom in/out, brightness and contrast up/down) are the only controls.
+Follow this guide. You need a Raspberry Pi 3B, a Camera Module 3 that points down at the paper, a monitor and four buttons. The device works like a TV: you plug it in, and the magnified image appears.
 
-**Which Raspberry Pi and camera do I need?**
-A Raspberry Pi 3 Model B and a Raspberry Pi Camera Module 3 (autofocus is switched off, the focus is fixed). Other Pi models should work with the same software, but are untested.
+### Does it need internet, a keyboard or a mouse?
 
-**Can I print the parts myself?**
-Yes. All STL files are in the repository; they were printed on a Bambu Lab A1.
+No. It works offline. The four buttons (zoom in, zoom out, brightness and contrast up, brightness and contrast down) are the only controls.
 
-**How is the SD card protected from sudden power loss?**
-See *Protect the SD card* below. The Pi is powered by the monitor's USB port, so it loses power whenever the monitor is switched off.
+### Which Raspberry Pi and camera do I need?
+
+You need a Raspberry Pi 3 Model B and a Raspberry Pi Camera Module 3. The focus is fixed, because autofocus is switched off. Other Pi models should work with the same software, but nobody has tested them.
+
+### Can I print the parts myself?
+
+Yes. All STL files are in the repository. They were printed on a Bambu Lab A1.
+
+### How is the SD card protected from sudden power loss?
+
+The monitor's USB port powers the Pi, so the Pi loses power when you switch off the monitor. See the section Protect the SD card above.
 
 ## License
 
